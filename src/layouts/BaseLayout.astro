@@ -44,11 +44,11 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     </div>
     <nav style="display: flex; gap: 2ch; margin-top: 1.5ch; font-weight: bold; text-transform: uppercase; flex-wrap: wrap;">
       <a href="/" class={currentPath === '/' ? 'active-nav' : ''}>Home</a>
+      <a href="/publications" class={currentPath === '/publications' ? 'active-nav' : ''}>Research</a>
+      <a href="/cv" class={currentPath === '/cv' ? 'active-nav' : ''}>CV</a>
       <a href="/experience" class={currentPath === '/experience' ? 'active-nav' : ''}>Experience</a>
       <a href="/projects" class={currentPath === '/projects' ? 'active-nav' : ''}>Projects</a>
-      <a href="/publications" class={currentPath === '/publications' ? 'active-nav' : ''}>Publications</a>
       <a href="/articles" class={currentPath === '/articles' || currentPath.startsWith('/posts') ? 'active-nav' : ''}>Articles</a>
-      <a href="/cv" class={currentPath === '/cv' ? 'active-nav' : ''}>CV</a>
     </nav>
     <br />
     <slot />
