@@ -1,9 +1,86 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const documents = [
+  {
+    title: 'Academic CV',
+    description: 'Research interests, publications, and academic experience.',
+    url: '/cv/radhofan-ramdhani-academic-cv.pdf',
+  },
+  {
+    title: 'Industry CV',
+    description: 'Software engineering experience, technical skills, and selected projects.',
+    url: '/cv/radhofan-ramdhani-industry-cv.pdf',
+  },
+];
 ---
 
-<BaseLayout title="CV">
-  <div class="heading">Curriculum Vitae</div>
-
-  <p>Coming soon.</p>
+<BaseLayout title="CV" description="Academic and industry CVs for Radhofan Azizi Ramdhani.">
+  <main>
+    <h1>Curriculum Vitae</h1>
+    <div class="cv-grid">
+      {documents.map(({ title, description, url }) => (
+        <section class="cv-card">
+          <h2>{title}</h2>
+          <p>{description}</p>
+          <div class="cv-links">
+            <a href={url} aria-label={`View ${title} (PDF)`}>View PDF</a>
+            <a href={url} download aria-label={`Download ${title} (PDF)`}>Download</a>
+          </div>
+        </section>
+      ))}
+    </div>
+  </main>
 </BaseLayout>
+
+<style>
+  .cv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .cv-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    border: 1px solid #ddd;
+    border-radius: 0.35rem;
+    text-align: left;
+  }
+
+  .cv-card h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    text-transform: none;
+  }
+
+  .cv-card h2::after {
+    content: none;
+  }
+
+  .cv-card p {
+    flex: 1;
+    margin: 0.5rem 0 1rem;
+    color: #494949;
+    text-align: left;
+  }
+
+  .cv-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    text-align: left;
+  }
+
+  .cv-links a {
+    color: #1756a9;
+    font-weight: bold;
+  }
+
+  .cv-links a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+</style>
